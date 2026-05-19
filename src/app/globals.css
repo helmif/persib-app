@@ -1,26 +1,83 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-deep-navy: #0F172A;
+  --color-bandung-blue: #1E3A8A;
+  --color-stadium-fog: #1E293B;
+  --color-champion-gold: #F5C518;
+  --color-roar-red: #DC2626;
+  --color-bg: var(--color-deep-navy);
+  --color-fg: #ffffff;
+
+  --font-display: var(--font-playfair), Georgia, serif;
+  --font-body: var(--font-inter), -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-numeric: var(--font-anton), 'Oswald', sans-serif;
+
+  --shadow-flare: 0 0 40px rgba(245, 197, 24, 0.25);
+  --shadow-lift: 0 24px 48px -16px rgba(0, 0, 0, 0.6);
+  --shadow-card: inset 0 1px 0 rgba(255,255,255,0.04), 0 12px 24px -8px rgba(0,0,0,0.5);
+
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  --fg-muted: rgba(255, 255, 255, 0.72);
+  --fg-subtle: rgba(255, 255, 255, 0.50);
+  --fg-faint: rgba(255, 255, 255, 0.32);
+  --hairline: rgba(255, 255, 255, 0.08);
+  --hairline-strong: rgba(255, 255, 255, 0.16);
+  --overlay-scrim: rgba(15, 23, 42, 0.72);
+  --glass-bg: rgba(30, 41, 59, 0.55);
+}
+
+html, body {
+  background: var(--color-deep-navy);
+  color: #fff;
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.font-display { font-family: var(--font-display); letter-spacing: -0.02em; text-wrap: balance; }
+.font-numeric { font-family: var(--font-numeric); letter-spacing: 0.04em; }
+.eyebrow {
+  font-family: var(--font-body);
+  font-size: 12px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-weight: 500;
+  color: var(--fg-muted);
+}
+.english-mirror { color: var(--fg-subtle); font-style: italic; font-weight: 400; }
+
+.grain {
+  position: absolute; inset: 0; pointer-events: none; opacity: 0.18; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.55 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--color-deep-navy), 0 0 0 4px var(--color-champion-gold);
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@keyframes goldPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(245,197,24,0.5), 0 0 30px rgba(245,197,24,0.35); }
+  50%      { box-shadow: 0 0 0 14px rgba(245,197,24,0), 0 0 60px rgba(245,197,24,0.55); }
 }
+.gold-pulse { animation: goldPulse 2.4s var(--ease-out-expo) infinite; }
+
+@keyframes scrollBob {
+  0%, 100% { transform: translateY(0); opacity: 0.7; }
+  50%      { transform: translateY(8px); opacity: 1; }
+}
+.scroll-bob { animation: scrollBob 1.8s ease-in-out infinite; }
